@@ -1,0 +1,70 @@
+---
+import Base from '../../layouts/Base.astro';
+import ReelCard from '../../components/ReelCard.astro';
+import paradas from '../../data/paradas.json';
+
+export function getStaticPaths() {
+  return paradas.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props as { p: any };
+const dist = (a: any, b: any) => Math.hypot(a.lat - b.lat, a.lon - b.lon);
+const cerca = p.lat
+  ? paradas.filter((x: any) => x.slug !== p.slug && x.lat).sort((a: any, b: any) => dist(a, p) - dist(b, p)).slice(0, 4)
+  : paradas.filter((x: any) => x.slug !== p.slug && x.municipio === p.municipio).slice(0, 4);
+const maps = p.lat
+  ? `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}`
+  : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.nombre + ' ' + p.municipio)}`;
+---
+<Base title={`${p.nombre}, ${p.municipio}`} description={p.resumen} image={`/img/reels/${p.img}`}>
+  <section>
+    <div class="wrap" style="display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
+      <div style="flex:0 1 380px;width:100%">
+        <div style="border-radius:22px;overflow:hidden;background:#111;aspect-ratio:9/16;max-height:680px">
+          <iframe src={`https://www.instagram.com/reel/${p.reel}/embed`} title={`Reel de ${p.nombre}`} loading="lazy" style="width:100%;height:100%;border:0" allowfullscreen></iframe>
+        </div>
+        <a href={`https://www.instagram.com/reel/${p.reel}/`} style="display:inline-block;margin-top:10px;font-size:15px;font-weight:600">Ver en Instagram →</a>
+      </div>
+      <div style="flex:1 1 420px">
+        <p style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px">
+          <span class="chip">{p.categoria}</span>
+          <span class="chip outline">Visitado por nosotros</span>
+          {(p.etiquetas || []).map((t: string) => <span class="chip outline">{t}</span>)}
+        </p>
+        <h1>{p.nombre}</h1>
+        <p class="lead" style="margin:8px 0 26px">{p.municipio}</p>
+        <blockquote style="margin:0 0 26px">
+          <p class="serif" style="font-style:italic;font-size:28px;line-height:1.25;margin:0 0 10px">«{p.resumen}»</p>
+          <p style="margin:0;color:#3D3933">{p.opinion}</p>
+          <footer style="margin-top:10px;font-weight:700;font-size:15px">María y Salva</footer>
+        </blockquote>
+        <dl style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:0 0 22px">
+          {p.direccion && <div style="background:#fff;padding:14px 16px"><dt style="font-size:13px;color:var(--muted)">Dónde</dt><dd style="margin:2px 0 0;font-weight:700">{p.direccion}</dd></div>}
+          {p.telefono && <div style="background:#fff;padding:14px 16px"><dt style="font-size:13px;color:var(--muted)">Teléfono</dt><dd style="margin:2px 0 0;font-weight:700"><a href={`tel:+34${p.telefono.replace(/\s/g, '')}`}>{p.telefono}</a></dd></div>}
+          {p.imprescindible && <div style="background:#fff;padding:14px 16px"><dt style="font-size:13px;color:var(--muted)">Imprescindible</dt><dd style="margin:2px 0 0;font-weight:700">{p.imprescindible}</dd></div>}
+        </dl>
+        <div style="display:flex;flex-wrap:wrap;gap:12px">
+          <a class="btn" href={maps}>Cómo llegar</a>
+          <a class="btn ghost" href={`/opina/${p.slug}/`}>He estado: opinar</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sand">
+    <div class="wrap">
+      <h2>Opiniones con ticket</h2>
+      <p class="lead">Solo publicamos opiniones de gente que ha estado aquí de verdad. El ticket nunca se publica.</p>
+      <div style="background:#fff;border-radius:20px;padding:24px;margin-top:22px;max-width:760px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between">
+        <span style="font-weight:600">Todavía no hay opiniones. ¿Has estado?</span>
+        <a class="btn" href={`/opina/${p.slug}/`}>Sé el primero</a>
+      </div>
+    </div>
+  </section>
+
+  {cerca.length > 0 && (
+    <section>
+      <div class="wrap"><h2 style="margin-bottom:20px">Más paradas cerca</h2></div>
+      <div class="rail">{cerca.map((x: any) => <ReelCard p={x} />)}</div>
+    </section>
+  )}
+</Base>
