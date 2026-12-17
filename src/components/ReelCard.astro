@@ -1,0 +1,12 @@
+---
+const { p } = Astro.props;
+---
+<a class="reel" href={`/sitio/${p.slug}/`} data-cat={p.categoria}>
+  <div class="ph">
+    <img src={`/img/reels/${p.img}`} alt={`${p.nombre}, ${p.municipio}`} loading="lazy" width="210" height="280">
+    <span class="tag">{p.categoria}</span>
+    <span class="play" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#111"/></svg></span>
+  </div>
+  <b>{p.nombre}</b>
+  <small>{p.municipio}</small>
+</a>
