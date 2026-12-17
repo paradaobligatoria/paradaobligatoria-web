@@ -1,0 +1,79 @@
+---
+import Base from '../../layouts/Base.astro';
+import paradas from '../../data/paradas.json';
+
+export function getStaticPaths() {
+  return paradas.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props as { p: any };
+const emociones = ['Como en casa', 'Feliz', 'Sorprendido', 'Nostalgia', 'Con ganas de volver', 'Me esperaba más'];
+---
+<Base title={`Opina sobre ${p.nombre}`} description={`Deja tu opinión con ticket sobre ${p.nombre} y entra en el sorteo.`} image={`/img/reels/${p.img}`}>
+  <div style="position:relative;min-height:260px;background:#111;color:#fff;overflow:hidden">
+    <img src={`/img/reels/${p.img}`} alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5">
+    <div style="position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.15),rgba(0,0,0,.8))"></div>
+    <div class="wrap" style="position:relative;padding-top:120px;padding-bottom:28px;max-width:680px">
+      <p style="margin:0 0 4px;font-weight:600">Has escaneado el trofeo de</p>
+      <h1 style="font-size:clamp(38px,6vw,56px)">{p.nombre} · {p.municipio}</h1>
+    </div>
+  </div>
+
+  <div class="wrap" style="max-width:680px;padding-top:28px;padding-bottom:56px">
+    <!-- Netlify Forms recoge las respuestas y las fotos. Se ven en Netlify > Forms. -->
+    <form name="opiniones" method="POST" action="/opina/gracias/" data-netlify="true" netlify-honeypot="web" enctype="multipart/form-data" style="display:flex;flex-direction:column;gap:26px">
+      <input type="hidden" name="form-name" value="opiniones">
+      <input type="hidden" name="sitio" value={`${p.slug} · ${p.nombre}`}>
+      <p hidden><label>No rellenar: <input name="web"></label></p>
+
+      <div>
+        <label class="t" for="ticket">Foto de tu ticket</label>
+        <input id="ticket" name="ticket" type="file" accept="image/*" required style="font:inherit;width:100%;padding:16px;border:1.5px dashed #111;border-radius:16px">
+        <p style="margin:8px 0 0;font-size:14px;color:var(--muted)">Solo lo vemos nosotros. Tapa los números de tu tarjeta si salen.</p>
+      </div>
+
+      <fieldset style="border:0;padding:0;margin:0">
+        <legend class="t" style="font-weight:800;font-size:18px;margin-bottom:6px">¿Qué nota le das?</legend>
+        <div class="stars" style="display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:2px">
+          {[5, 4, 3, 2, 1].map((n) => (
+            <><input type="radio" id={`e${n}`} name="nota" value={n} required style="position:absolute;opacity:0;width:1px;height:1px"><label for={`e${n}`} title={`${n} estrellas`} style="font-size:40px;line-height:1;cursor:pointer;padding:0 3px;color:#D8D3CA">★</label></>
+          ))}
+        </div>
+      </fieldset>
+
+      <div>
+        <label class="t" for="comi">¿Qué comiste?</label>
+        <textarea id="comi" name="que_comio" placeholder="Platos, tapas, postre…" required></textarea>
+      </div>
+
+      <fieldset style="border:0;padding:0;margin:0">
+        <legend style="font-weight:800;font-size:18px;margin-bottom:8px">¿Cómo te sentiste?</legend>
+        <div class="filters" style="margin-bottom:10px">
+          {emociones.map((e, i) => (
+            <><input type="checkbox" id={`m${i}`} name="emociones" value={e} style="position:absolute;opacity:0;width:1px;height:1px"><label for={`m${i}`} class="mood">{e}</label></>
+          ))}
+        </div>
+        <textarea name="experiencia" aria-label="Cuéntanos tu experiencia" placeholder="Cuéntanoslo con tus palabras" required></textarea>
+      </fieldset>
+
+      <div>
+        <label class="t" for="ig">Tu Instagram</label>
+        <input id="ig" name="instagram" type="text" placeholder="@tuusuario" required>
+        <p style="margin:8px 0 0;font-size:14px;color:var(--muted)">Para el sorteo especial 5.000 seguidores.</p>
+      </div>
+
+      <label style="display:flex;gap:10px;align-items:flex-start;font-size:15px">
+        <input type="checkbox" name="acepto" required style="width:22px;height:22px;flex:none">
+        <span>Acepto las <a href="/legal/bases-sorteo/">bases del sorteo</a> y la <a href="/legal/privacidad/">política de privacidad</a>. Mi opinión es real.</span>
+      </label>
+
+      <button class="btn" type="submit" style="min-height:56px;font-size:18px">Enviar mi opinión</button>
+    </form>
+  </div>
+</Base>
+
+<style is:global>
+  .stars input:checked ~ label, .stars label:hover, .stars label:hover ~ label { color: #E0A100 !important; }
+  .mood { font-weight:600; font-size:15px; min-height:44px; padding:9px 16px; border-radius:999px; border:1.5px solid #111; cursor:pointer; }
+  input:checked + .mood { background:#111; color:#fff; }
+  input:focus-visible + .mood, .stars input:focus-visible + label { outline:3px solid #F5C518; outline-offset:2px; }
+</style>

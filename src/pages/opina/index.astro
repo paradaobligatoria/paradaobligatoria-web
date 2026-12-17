@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import paradas from '../../data/paradas.json';
+---
+<Base title="Opina y gana" description="Opina con tu ticket en una Parada Obligatoria y entra en el sorteo especial 5.000 seguidores.">
+  <section>
+    <div class="wrap" style="max-width:860px">
+      <p class="eyebrow">Especial 5.000 seguidores</p>
+      <h1>Opina donde comas y entra en el sorteo</h1>
+      <p class="lead" style="margin:14px 0 30px">Lo normal es escanear el QR del trofeo en el local. Si estás en una ruta y no encuentras la insignia, escríbenos por Instagram y te mandamos el enlace. También puedes elegir aquí el sitio:</p>
+      <div class="photo-grid">
+        {paradas.map((p) => (
+          <a class="photo-card" style="min-height:220px" href={`/opina/${p.slug}/`}><img src={`/img/reels/${p.img}`} alt="" loading="lazy"><div><b style="font-size:24px">{p.nombre}</b><span>{p.municipio}</span></div></a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
