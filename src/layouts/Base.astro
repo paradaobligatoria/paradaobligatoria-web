@@ -1,0 +1,52 @@
+---
+interface Props { title: string; description?: string; image?: string; current?: string }
+const { title, description = 'María y Salva te enseñan los rincones más especiales de Almería y todos sus pueblos: dónde comer, rutas, pueblos y planes.', image = '/img/reels/r00.jpg', current = '' } = Astro.props;
+const fullTitle = title === 'Inicio' ? 'Parada Obligatoria · Almería y todos sus pueblos' : `${title} · Parada Obligatoria`;
+const nav = [
+  { href: '/#mapa', label: 'Mapa', key: 'mapa' },
+  { href: '/#videos', label: 'Vídeos', key: 'videos' },
+  { href: '/pueblos/', label: 'Pueblos', key: 'pueblos' },
+  { href: '/nosotros/', label: 'Nosotros', key: 'nosotros' },
+];
+---
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{fullTitle}</title>
+  <meta name="description" content={description}>
+  <meta property="og:title" content={fullTitle}>
+  <meta property="og:description" content={description}>
+  <meta property="og:image" content={new URL(image, Astro.site)}>
+  <meta property="og:type" content="website">
+  <link rel="icon" href="/img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <slot name="head" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/img/logo.png" alt="Logo de Parada Obligatoria" width="44" height="44"><span>Parada Obligatoria</span></a>
+      <nav class="nav" aria-label="Principal">
+        {nav.map((n) => <a href={n.href} aria-current={current === n.key ? 'page' : undefined}>{n.label}</a>)}
+      </nav>
+      <a class="btn" href="/opina/">Opina y gana</a>
+    </div>
+  </header>
+  <main><slot /></main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <img src="/img/logo.png" alt="" width="40" height="40" style="border-radius:50%">
+      <a href="https://www.instagram.com/parada.obligatoria_/" style="font-weight:700;color:#111">@parada.obligatoria_</a>
+      <a href="https://linktr.ee/parada.obligatoria_">Todas nuestras redes</a>
+      <span style="margin-left:auto;display:flex;flex-wrap:wrap;gap:6px 16px">
+        <a href="/legal/aviso-legal/">Aviso legal</a><a href="/legal/privacidad/">Privacidad</a><a href="/legal/cookies/">Cookies</a><a href="/legal/bases-sorteo/">Bases del sorteo</a>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>
