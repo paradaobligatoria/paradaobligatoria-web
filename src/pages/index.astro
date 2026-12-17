@@ -1,0 +1,118 @@
+---
+import Base from '../layouts/Base.astro';
+import ReelCard from '../components/ReelCard.astro';
+import paradas from '../data/paradas.json';
+const pueblos = [...new Set(paradas.map((p) => p.municipio))];
+const enMapa = paradas.filter((p) => p.lat).map((p) => ({ n: p.nombre, m: p.municipio, c: p.categoria, s: p.slug, i: p.img, r: p.resumen, lat: p.lat, lon: p.lon }));
+const cats = ['Todo', 'Comer', 'Pueblos', 'Rutas', 'Planes'];
+---
+<Base title="Inicio">
+  <section class="dark" style="padding:0;overflow:hidden">
+    <div class="wrap" style="display:flex;flex-wrap:wrap;gap:40px;align-items:center;padding-top:64px;padding-bottom:44px">
+      <div style="flex:1 1 420px">
+        <p style="margin:0 0 14px;font-weight:600;color:var(--yellow)">María y Salva · Almería + todos sus pueblos</p>
+        <h1 style="font-size:clamp(44px,6vw,68px);line-height:.98">¿No sabes qué hacer en Almería?</h1>
+        <p class="serif" style="font-style:italic;font-size:clamp(30px,3.6vw,42px);line-height:1.05;margin:6px 0 24px">Aquí tienes tu Parada Obligatoria.</p>
+        <p style="color:#CFCAC1;font-size:18px;max-width:32em;margin:0 0 28px">Pueblos, rutas, restaurantes, festejos y planes que hemos vivido nosotros. Cada sitio, con su vídeo y su ubicación.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px">
+          <a class="btn light" href="#mapa">Abrir el mapa</a>
+          <a class="btn ghost-light" href="#videos">Ver los vídeos</a>
+        </div>
+      </div>
+      <div style="flex:1 1 420px;display:flex;justify-content:center;align-items:center;gap:14px;min-height:380px" aria-hidden="true">
+        <img src="/img/reels/r04.jpg" alt="" width="150" height="200" style="--r:-6deg;width:150px;border-radius:14px;transform:rotate(-6deg);margin-top:60px;animation:floaty 3.2s ease-in-out infinite alternate">
+        <img src="/img/reels/r00.jpg" alt="" width="190" height="253" style="width:190px;border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.5);animation:floaty 2.6s ease-in-out infinite alternate">
+        <img src="/img/reels/r03.jpg" alt="" width="150" height="200" style="--r:6deg;width:150px;border-radius:14px;transform:rotate(6deg);margin-top:-40px;animation:floaty 3.6s ease-in-out infinite alternate">
+      </div>
+    </div>
+    <div style="border-top:1px solid #333;overflow:hidden;white-space:nowrap;padding:14px 0" aria-hidden="true">
+      <div class="serif" style="display:inline-block;animation:ticker 45s linear infinite;font-style:italic;font-size:24px;color:#E7E3DC">
+        {pueblos.join(' · ')} ·&nbsp;{pueblos.join(' · ')} ·&nbsp;
+      </div>
+    </div>
+  </section>
+
+  <section id="videos" style="padding-bottom:40px">
+    <div class="wrap" style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px">
+      <div><h2>Nuestros vídeos</h2><p class="lead">Desliza. Toca uno y te llevamos al sitio.</p></div>
+      <div class="filters" role="group" aria-label="Filtrar vídeos">
+        {cats.map((c, i) => <button type="button" data-filter={c} aria-pressed={i === 0 ? 'true' : 'false'}>{c}</button>)}
+      </div>
+    </div>
+    <div class="rail" id="rail">
+      {paradas.map((p) => <ReelCard p={p} />)}
+    </div>
+  </section>
+
+  <section id="mapa" class="sand">
+    <div class="wrap">
+      <h2>¿Y nuestra siguiente Parada?</h2>
+      <p class="lead" style="margin-bottom:24px">Todos los sitios donde hemos parado. Toca un punto para ver el vídeo y cómo llegar.</p>
+      <div id="mapa-po" data-puntos={JSON.stringify(enMapa)} role="region" aria-label="Mapa de paradas"></div>
+      <p style="font-size:15px;color:var(--muted);margin:12px 0 0">{enMapa.length} sitios en el mapa · {pueblos.length} pueblos y lugares</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap" style="display:flex;flex-wrap:wrap;gap:40px;align-items:center">
+      <div style="flex:1 1 280px;display:flex;justify-content:center" aria-hidden="true">
+        <div style="position:relative;width:220px;height:300px">
+          <div style="position:absolute;left:20px;right:20px;top:0;height:250px;border-radius:110px 110px 6px 6px;background:linear-gradient(135deg,#EAF3F6,#fff 55%,#E1EDF1);border:2px solid #CFE0E6;display:flex;align-items:center;justify-content:center">
+            <img src="/img/logo.png" alt="" width="130" height="130" style="border-radius:50%;mix-blend-mode:multiply">
+          </div>
+          <div style="position:absolute;left:0;right:0;bottom:0;height:50px;background:#111;border-radius:8px"></div>
+        </div>
+      </div>
+      <div style="flex:2 1 420px">
+        <p class="eyebrow">Especial 5.000 seguidores</p>
+        <h2>Opina donde comas y entra en el sorteo</h2>
+        <p class="lead" style="max-width:34em;margin:14px 0 20px">En cada sitio dejamos nuestro trofeo con un QR. Lo escaneas, subes la foto del ticket y nos cuentas qué comiste y qué sentiste. Cuando lleguemos a 5.000 seguidores, sorteamos entre quienes hayan opinado.</p>
+        <p style="display:flex;flex-wrap:wrap;gap:8px 24px;font-weight:700;margin:0 0 24px"><span>Escanea el QR</span><span style="color:#B8B2A7">→</span><span>Sube tu ticket</span><span style="color:#B8B2A7">→</span><span>Cuéntanoslo</span></p>
+        <a class="btn" href="/opina/">Así se opina</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark">
+    <div class="wrap photo-grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+      <a class="photo-card" href="/pueblos/"><img src="/img/reels/r15.jpg" alt="Calle de Alcudia de Monteagud" loading="lazy"><div><b style="font-size:38px">Los 103 pueblos</b><span>Su historia, su gente, su podcast y sus fiestas</span></div></a>
+      <a class="photo-card" href="/pueblos/#unir"><img src="/img/reels/r04.jpg" alt="Lucainena de las Torres" loading="lazy"><div><b style="font-size:38px">Unir pueblos</b><span>Un pueblo vive las fiestas de otro</span></div></a>
+      <a class="photo-card" href="/nosotros/"><img src="/img/reels/r20.jpg" alt="María y Salva" loading="lazy"><div><b style="font-size:38px">Nosotros</b><span>Quiénes somos y por qué arrancamos</span></div></a>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import L from 'leaflet';
+  import 'leaflet/dist/leaflet.css';
+
+  // Filtros de vídeos
+  const botones = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const reels = document.querySelectorAll<HTMLElement>('#rail .reel');
+  botones.forEach((b) => b.addEventListener('click', () => {
+    const f = b.dataset.filter;
+    botones.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    reels.forEach((r) => { r.style.display = f === 'Todo' || r.dataset.cat === f ? '' : 'none'; });
+  }));
+
+  // Mapa
+  const el = document.getElementById('mapa-po');
+  if (el) {
+    const puntos = JSON.parse(el.dataset.puntos || '[]');
+    const mapa = L.map(el, { scrollWheelZoom: false }).setView([37.15, -2.35], 9);
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+      attribution: '&copy; OpenStreetMap &copy; CARTO', maxZoom: 18,
+    }).addTo(mapa);
+    const esc = (s: string) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] as string));
+    const icono = L.divIcon({ className: 'po-pin', iconSize: [26, 34], iconAnchor: [13, 34], popupAnchor: [0, -30],
+      html: '<svg viewBox="0 0 24 32" width="26" height="34"><path d="M12 1C6 1 2 5.5 2 11c0 7.5 10 20 10 20s10-12.5 10-20C22 5.5 18 1 12 1z" fill="#111" stroke="#fff" stroke-width="2"/><circle cx="12" cy="11" r="3.6" fill="#fff"/></svg>' });
+    const grupo = L.featureGroup();
+    puntos.forEach((p: any) => {
+      L.marker([p.lat, p.lon], { icon: icono, title: p.n }).bindPopup(
+        `<div class="pop"><img src="/img/reels/${esc(p.i)}" alt=""><div><span class="chip">${esc(p.c)}</span><b>${esc(p.n)}</b><small>${esc(p.m)}</small><br><a href="/sitio/${esc(p.s)}/">Ver vídeo y ficha →</a></div></div>`
+      ).addTo(grupo);
+    });
+    grupo.addTo(mapa);
+    mapa.fitBounds(grupo.getBounds(), { padding: [30, 30] });
+  }
+</script>

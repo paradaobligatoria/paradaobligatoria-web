@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import paradas from '../data/paradas.json';
+const municipios = new Set(paradas.map((p) => p.municipio)).size;
+---
+<Base title="Nosotros" current="nosotros" description="Somos Salva y María, una pareja almeriense que te enseña los rincones más especiales de nuestra tierra.">
+  <section>
+    <div class="wrap" style="display:flex;flex-wrap:wrap;gap:48px;align-items:center">
+      <div style="flex:1 1 420px">
+        <p class="eyebrow">Nosotros</p>
+        <h1>Somos Salva y María, una pareja almeriense</h1>
+        <p style="font-size:19px;margin:20px 0 16px">Con un objetivo: enseñarte los rincones más especiales de nuestra tierra. Pueblos, rutas, restaurantes, festejos, alojamientos y planes que merecen una Parada Obligatoria.</p>
+        <p class="serif" style="font-style:italic;font-size:28px;margin:0">¿Te vienes con nosotros?</p>
+      </div>
+      <div style="flex:1 1 380px;display:flex;gap:14px;align-items:flex-start">
+        <img src="/img/reels/r00.jpg" alt="María y Salva" style="flex:1;width:50%;aspect-ratio:3/4;object-fit:cover;border-radius:20px">
+        <img src="/img/reels/r20.jpg" alt="María y Salva en el coche" style="flex:1;width:50%;aspect-ratio:3/4;object-fit:cover;border-radius:20px;margin-top:60px">
+      </div>
+    </div>
+  </section>
+  <section class="dark" style="padding:48px 0">
+    <div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px">
+      <div><b class="serif" style="display:block;font-size:64px;line-height:1">{paradas.length}</b><span style="color:#CFCAC1">paradas en vídeo</span></div>
+      <div><b class="serif" style="display:block;font-size:64px;line-height:1">+3.100</b><span style="color:#CFCAC1">personas nos siguen en Instagram</span></div>
+      <div><b class="serif" style="display:block;font-size:64px;line-height:1">{municipios}</b><span style="color:#CFCAC1">lugares recorridos</span></div>
+      <div><b class="serif" style="display:block;font-size:64px;line-height:1">103</b><span style="color:#CFCAC1">municipios por descubrir</span></div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap" style="display:flex;flex-wrap:wrap;gap:48px">
+      <div style="flex:1 1 360px">
+        <h2>Todo empezó con una pregunta</h2>
+        <p class="serif" style="font-style:italic;font-size:30px;margin:16px 0 8px">¿Lo llevamos todo?</p>
+        <p style="font-size:18px;color:#3D3933;margin:0">Gasolina, sí. Ganas, también. Solo faltaba arrancar. Un proyecto que llevábamos mucho tiempo soñando, creado con muchísima ilusión.</p>
+      </div>
+      <ol style="flex:1 1 420px;list-style:none;margin:0;padding:0;border-left:2px dashed #111">
+        <li style="position:relative;padding:0 0 26px 26px"><span style="position:absolute;left:-8px;top:5px;width:14px;height:14px;border-radius:50%;background:#111"></span><b>Julio 2026 · Arrancamos</b><br><span style="color:var(--muted)">Los Filabres y el Almanzora: Senés, Bacares, Tíjola, Tabernas, Alcudia, Serón y Benizalón.</span></li>
+        <li style="position:relative;padding:0 0 26px 26px"><span style="position:absolute;left:-8px;top:5px;width:14px;height:14px;border-radius:50%;background:#111"></span><b>Verano · Planes y rutas</b><br><span style="color:var(--muted)">Noches en el Desierto, la Balsa de Cela, la Ruta Burger 04 y el Estrecho de Urrácal.</span></li>
+        <li style="position:relative;padding:0 0 26px 26px"><span style="position:absolute;left:-8px;top:5px;width:14px;height:14px;border-radius:50%;background:#111"></span><b>Después · Más lejos</b><br><span style="color:var(--muted)">Sorbas, Lucainena de las Torres, Macael y Almería capital.</span></li>
+        <li style="position:relative;padding:0 0 0 26px"><span style="position:absolute;left:-9px;top:4px;width:16px;height:16px;border-radius:50%;background:var(--yellow);border:2px solid #111"></span><b>Ahora · Nuestra web</b><br><span style="color:var(--muted)">El mapa vivo de Almería, pueblo a pueblo.</span></li>
+      </ol>
+    </div>
+  </section>
+  <section class="sand" style="padding:44px 0">
+    <div class="wrap" style="display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between">
+      <div style="flex:1 1 420px"><h2 style="font-size:36px">¿Quieres que paremos en tu pueblo o en tu negocio?</h2><p class="lead">Grabamos y contamos tu sitio. Colaboraciones con Galbani Media.</p></div>
+      <a class="btn" href="https://www.instagram.com/parada.obligatoria_/">Escríbenos por Instagram</a>
+    </div>
+  </section>
+</Base>
