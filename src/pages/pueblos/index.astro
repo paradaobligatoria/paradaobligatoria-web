@@ -1,0 +1,48 @@
+---
+import Base from '../../layouts/Base.astro';
+import paradas from '../../data/paradas.json';
+const slug = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+const mapa = new Map<string, any[]>();
+paradas.forEach((p) => { if (!mapa.has(p.municipio)) mapa.set(p.municipio, []); mapa.get(p.municipio)!.push(p); });
+const pueblos = [...mapa.entries()].filter(([m]) => m !== 'Almería').map(([m, ps]) => ({ nombre: m, slug: slug(m), img: ps[0].img, n: ps.length }));
+const capital = mapa.get('Almería');
+---
+<Base title="Pueblos" current="pueblos" description="Los pueblos de Almería contados por su gente: historia, fiestas, podcast y las paradas que hemos hecho en cada uno.">
+  <section style="padding-bottom:28px">
+    <div class="wrap">
+      <h1>103 pueblos. Una provincia. Su gente.</h1>
+      <p class="lead" style="max-width:38em;margin:12px 0 24px">Cada pueblo tendrá su podcast, su historia, sus fiestas y su tablón de anuncios. Empezamos por los que ya hemos visitado.</p>
+      <input type="search" id="buscar" placeholder="Busca tu pueblo" aria-label="Buscar pueblo" style="max-width:560px;border-radius:999px;border-color:#111;min-height:52px;padding:10px 20px">
+    </div>
+  </section>
+  <section style="padding-top:0">
+    <div class="wrap photo-grid" id="lista">
+      {capital && <a class="photo-card" data-n="almeria" href="/pueblos/almeria/" style="grid-column:span 2"><img src={`/img/reels/${capital[0].img}`} alt="Almería capital"><div><span style="font-weight:700;color:var(--yellow)">Apartado especial</span><b style="font-size:44px">Almería capital</b></div></a>}
+      {pueblos.map((t) => <a class="photo-card" data-n={t.slug} href={`/pueblos/${t.slug}/`}><img src={`/img/reels/${t.img}`} alt={t.nombre} loading="lazy"><div><b>{t.nombre}</b><span>{t.n} {t.n === 1 ? 'parada' : 'paradas'}</span></div></a>)}
+    </div>
+  </section>
+  <section id="unir" class="sand">
+    <div class="wrap" style="display:flex;flex-wrap:wrap;gap:40px;align-items:center">
+      <div style="flex:1 1 420px">
+        <p class="eyebrow">Unir pueblos</p>
+        <h2>Un pueblo se va de fiestas a otro</h2>
+        <p style="font-size:18px;color:#3D3933;margin:16px 0 20px">Un vecino vive las fiestas de otro pueblo como uno más, acogido por su gente. Lo grabamos todo y, a la vuelta, los dos pueblos nos cuentan cómo fue.</p>
+        <p class="serif" style="font-style:italic;font-size:26px;margin:0">¿Quieres que tu pueblo sea el siguiente?</p>
+      </div>
+      <div style="flex:1 1 380px;display:flex;align-items:center" aria-hidden="true">
+        <div style="flex:1;text-align:center;padding:28px 10px;border:1.5px solid #111;border-radius:999px;background:#fff"><b class="serif" style="font-size:30px">Tu pueblo</b></div>
+        <svg width="90" height="40" viewBox="0 0 90 40" style="flex:none"><path d="M4 20 C25 2 45 38 70 20" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="3 6" stroke-linecap="round"/><path d="M66 12 L80 20 L66 28" fill="none" stroke="#111" stroke-width="2"/></svg>
+        <div style="flex:1;text-align:center;padding:28px 10px;background:#111;color:#fff;border-radius:999px"><b class="serif" style="font-size:30px">Otro pueblo</b></div>
+      </div>
+    </div>
+  </section>
+</Base>
+<script>
+  const q = document.getElementById('buscar') as HTMLInputElement;
+  const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  q?.addEventListener('input', () => {
+    document.querySelectorAll<HTMLElement>('#lista [data-n]').forEach((a) => {
+      a.style.display = norm(a.textContent || '').includes(norm(q.value)) ? '' : 'none';
+    });
+  });
+</script>
