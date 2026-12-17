@@ -100,8 +100,8 @@ const cats = ['Todo', 'Comer', 'Pueblos', 'Rutas', 'Planes'];
   if (el) {
     const puntos = JSON.parse(el.dataset.puntos || '[]');
     const mapa = L.map(el, { scrollWheelZoom: false }).setView([37.15, -2.35], 9);
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-      attribution: '&copy; OpenStreetMap &copy; CARTO', maxZoom: 18,
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>', maxZoom: 19, className: 'po-tiles',
     }).addTo(mapa);
     const esc = (s: string) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] as string));
     const icono = L.divIcon({ className: 'po-pin', iconSize: [26, 34], iconAnchor: [13, 34], popupAnchor: [0, -30],
